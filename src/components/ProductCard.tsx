@@ -48,19 +48,16 @@ const ProductCard = ({ product }: ProductCardProps) => {
         className="product-link"
         aria-label={`Ver detalles de ${product.name}`}
       >
-        {/* Product Image */}
         <div className="product-image">
           <div className="image-placeholder" role="img" aria-label="Imagen del producto no disponible">
             <span className="material-icons" aria-hidden="true">image</span>
           </div>
           
-          {/* Status Badge */}
           <div className="product-status">
             {getStatusBadge(product.status)}
           </div>
         </div>
 
-        {/* Product Info */}
         <div className="product-info">
           <div className="product-header">
             <h3 className="product-name p1-medium">{product.name}</h3>
@@ -76,7 +73,6 @@ const ProductCard = ({ product }: ProductCardProps) => {
             {getStockStatus(product.stock)}
           </div>
 
-          {/* Features */}
           {product.features && (
             <div className="product-features">
               {product.features.map((feature, index) => (
@@ -85,7 +81,6 @@ const ProductCard = ({ product }: ProductCardProps) => {
             </div>
           )}
 
-          {/* Colors */}
           {product.colors && product.colors.length > 0 && (
             <div className="product-colors">
               <span className="colors-label l1">{product.colors.length} colores:</span>
@@ -102,7 +97,6 @@ const ProductCard = ({ product }: ProductCardProps) => {
         </div>
       </Link>
 
-      {/* Product Footer */}
       <div className="product-footer">
         <div className="price-section">
           <div className="current-price p1-medium">{formatPrice(product.basePrice)}</div>

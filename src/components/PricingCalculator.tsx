@@ -50,7 +50,6 @@ const PricingCalculator = ({ product }: PricingCalculatorProps) => {
       </div>
 
       <div className="calculator-content">
-        {/* Quantity Input */}
         <div className="quantity-section">
           <label className="quantity-label p1-medium">Cantidad</label>
           <div className="quantity-input-group">
@@ -71,7 +70,6 @@ const PricingCalculator = ({ product }: PricingCalculatorProps) => {
           </div>
         </div>
 
-        {/* Price Breaks */}
         {product.priceBreaks && product.priceBreaks.length > 0 && (
           <div className="price-breaks-section">
             <h4 className="breaks-title p1-medium">Descuentos por volumen</h4>
@@ -107,7 +105,6 @@ const PricingCalculator = ({ product }: PricingCalculatorProps) => {
           </div>
         )}
 
-        {/* Price Summary */}
         <div className="price-summary">
           <div className="summary-row">
             <span className="summary-label p1">Precio unitario:</span>
@@ -138,7 +135,6 @@ const PricingCalculator = ({ product }: PricingCalculatorProps) => {
           </div>
         </div>
 
-        {/* Actions */}
         <div className="calculator-actions">
           <QuoteSimulator product={product} quantity={quantity} />
           
@@ -154,7 +150,6 @@ const PricingCalculator = ({ product }: PricingCalculatorProps) => {
           </button>
         </div>
 
-        {/* Additional Info */}
         <div className="additional-info">
           <div className="info-item">
             <span className="material-icons">local_shipping</span>

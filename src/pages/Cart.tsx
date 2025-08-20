@@ -88,7 +88,6 @@ const Cart = () => {
                     </h3>
                     <p className="item-sku l1">SKU: {item.sku}</p>
                     
-                    {/* Variants */}
                     <div className="item-variants">
                       {item.selectedColor && (
                         <span className="variant-tag">

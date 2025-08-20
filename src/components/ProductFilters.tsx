@@ -31,7 +31,6 @@ const ProductFilters = ({
   return (
     <div className="product-filters">
       <div className="filters-card">
-        {/* Search Bar */}
         <div className="search-section">
           <div className="search-box">
             <span className="material-icons">search</span>
@@ -53,7 +52,6 @@ const ProductFilters = ({
           </div>
         </div>
 
-        {/* Category Filters */}
         <div className="filter-section">
           <h3 className="filter-title p1-medium">Categorías</h3>
           <div className="category-filters">
@@ -71,7 +69,6 @@ const ProductFilters = ({
           </div>
         </div>
 
-        {/* Sort Options */}
         <div className="filter-section">
           <h3 className="filter-title p1-medium">Ordenar por</h3>
           <select 
@@ -85,7 +82,6 @@ const ProductFilters = ({
           </select>
         </div>
 
-        {/* Quick Stats - Bug: hardcoded values instead of dynamic */}
         <div className="filter-section">
           <h3 className="filter-title p1-medium">Proveedores</h3>
           <select 
@@ -102,7 +98,6 @@ const ProductFilters = ({
           </select>
         </div>
 
-        {/* Price Range Filter */}
         <div className="filter-section">
           <h3 className="filter-title p1-medium">Rango de precios</h3>
           <div className="price-range-inputs">
@@ -130,7 +125,6 @@ const ProductFilters = ({
           </div>
         </div>
 
-        {/* Clear Filters */}
         <div className="filter-section">
           <button 
             className="btn btn-secondary clear-filters-btn cta1"

@@ -65,7 +65,6 @@ const ProductDetail = () => {
   return (
     <div className="product-detail-page">
       <div className="container">
-        {/* Breadcrumb */}
         <nav className="breadcrumb">
           <Link to="/" className="breadcrumb-link l1">Catálogo</Link>
           <span className="breadcrumb-separator l1">/</span>
@@ -73,7 +72,6 @@ const ProductDetail = () => {
         </nav>
 
         <div className="product-detail">
-          {/* Product Images */}
           <div className="product-images">
             <div className="main-image">
               <div className="image-placeholder">
@@ -81,7 +79,6 @@ const ProductDetail = () => {
               </div>
             </div>
             
-            {/* Bug: thumbnails don't work */}
             <div className="image-thumbnails">
               {[1, 2, 3].map(i => (
                 <div key={i} className="thumbnail">
@@ -91,13 +88,11 @@ const ProductDetail = () => {
             </div>
           </div>
 
-          {/* Product Info */}
           <div className="product-details">
             <div className="product-header">
               <h1 className="product-title h2">{product.name}</h1>
               <p className="product-sku p1">SKU: {product.sku}</p>
               
-              {/* Status */}
               <div className="product-status">
                 {product.status === 'active' ? (
                   <span className="status-badge status-active l1">✓ Disponible</span>
@@ -109,7 +104,6 @@ const ProductDetail = () => {
               </div>
             </div>
 
-            {/* Description */}
             {product.description && (
               <div className="product-description">
                 <h3 className="p1-medium">Descripción</h3>
@@ -117,7 +111,6 @@ const ProductDetail = () => {
               </div>
             )}
 
-            {/* Features */}
             {product.features && product.features.length > 0 && (
               <div className="product-features">
                 <h3 className="p1-medium">Características</h3>
@@ -132,7 +125,6 @@ const ProductDetail = () => {
               </div>
             )}
 
-            {/* Color Selection */}
             {product.colors && product.colors.length > 0 && (
               <div className="selection-group">
                 <h3 className="selection-title p1-medium">Color disponibles</h3>
@@ -151,7 +143,6 @@ const ProductDetail = () => {
               </div>
             )}
 
-            {/* Size Selection */}
             {product.sizes && product.sizes.length > 0 && (
               <div className="selection-group">
                 <h3 className="selection-title p1-medium">Tallas disponibles</h3>
@@ -169,7 +160,6 @@ const ProductDetail = () => {
               </div>
             )}
 
-            {/* Quick Actions */}
             <div className="product-actions">
               <div className="quantity-selector">
                 <label className="quantity-label l1">Cantidad:</label>
@@ -218,7 +208,6 @@ const ProductDetail = () => {
           </div>
         </div>
 
-        {/* Pricing Calculator */}
         <div className="pricing-section">
           <PricingCalculator product={product} />
         </div>

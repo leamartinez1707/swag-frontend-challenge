@@ -1,4 +1,3 @@
-import React from 'react'
 import ProductCard from '../components/ProductCard'
 import ProductFilters from '../components/ProductFilters'
 import LoadingSpinner from '../components/LoadingSpinner'
@@ -19,12 +18,9 @@ const ProductList = () => {
     isSearching
   } = useProductFilters(allProducts)
 
-  // All filter logic is now handled by the useProductFilters hook
-
   return (
     <div className="product-list-page">
       <div className="container">
-        {/* Page Header */}
         <div className="page-header">
           <div className="page-info">
             <h1 className="page-title h2">Catálogo de Productos</h1>
@@ -45,7 +41,6 @@ const ProductList = () => {
           </div>
         </div>
 
-        {/* Filters */}
         <ProductFilters
           selectedCategory={filters.category}
           searchQuery={filters.searchQuery}
@@ -60,7 +55,6 @@ const ProductList = () => {
           onClearFilters={clearFilters}
         />
 
-        {/* Products Grid */}
         <div className="products-section">
           {isSearching ? (
             <LoadingSpinner size="large" message="Buscando productos..." />

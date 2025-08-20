@@ -95,7 +95,6 @@ const QuoteSimulator = ({ product, quantity }: QuoteSimulatorProps) => {
       </div>
 
       <div className="quote-content">
-        {/* Company Information Form */}
         <div className="company-form">
           <h4 className="form-section-title p1-medium">Datos de la empresa</h4>
           
@@ -159,7 +158,6 @@ const QuoteSimulator = ({ product, quantity }: QuoteSimulatorProps) => {
           </div>
         </div>
 
-        {/* Quote Summary */}
         <div className="quote-summary">
           <h4 className="form-section-title p1-medium">Resumen de cotización</h4>
           
@@ -216,7 +214,6 @@ const QuoteSimulator = ({ product, quantity }: QuoteSimulatorProps) => {
           </div>
         </div>
 
-        {/* Actions */}
         <div className="quote-actions">
           <button 
             className="btn btn-secondary"
