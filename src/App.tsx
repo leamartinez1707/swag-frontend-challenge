@@ -2,6 +2,7 @@ import { Routes, Route } from 'react-router-dom'
 import { lazy, Suspense } from 'react'
 import { useLocation } from 'react-router-dom'
 import Header from './components/Header'
+import Footer from './components/Footer'
 import LoadingSpinner from './components/LoadingSpinner'
 import ErrorBoundary from './components/ErrorBoundary'
 import CartButton from './components/CartButton'
@@ -42,6 +43,7 @@ function App() {
                 </Routes>
               </Suspense>
             </main>
+            <Footer />
             <FloatingCartButton />
           </div>
         </CartProvider>
