@@ -20,6 +20,9 @@ npm run dev
 
 # 4. Abrir en el navegador
 # http://localhost:3000
+
+# 5. Ejecutar las pruebas (opcional)
+npm test
 ```
 
 ---
@@ -168,7 +171,86 @@ Sorpréndenos con mejoras que creas importantes:
 
 ---
 
-## 🤔 ¿Preguntas?
+## � Testing y Verificación
+
+Este proyecto incluye una suite completa de pruebas para verificar que todo funciona correctamente.
+
+### **🚀 Ejecutar las Pruebas**
+
+```bash
+# Ejecutar todas las pruebas
+npm test
+
+# Ejecutar pruebas en modo watch (se actualizan automáticamente)
+npm run test:watch
+
+# Ejecutar pruebas con reporte de cobertura
+npm run test:coverage
+
+# Verificar que el proyecto se puede construir sin errores
+npm run build
+```
+
+### **📊 Suite de Pruebas Disponible**
+
+El proyecto incluye **50+ pruebas** que cubren:
+
+#### **🧩 Componentes React (9 tests)**
+- **Header Component:** Navegación, logo, carrito
+- **ProductCard Component:** Información de productos, navegación, estados
+
+#### **⚡ Hooks Personalizados (11 tests)**  
+- **useDebounce:** Hook para optimizar búsquedas
+- **useProductFilters:** Filtros, búsqueda, ordenamiento
+
+#### **📦 Context y Estado (10 tests)**
+- **CartContext:** Gestión completa del carrito de compras
+
+#### **🔧 Utilidades (20 tests)**
+- **priceUtils:** Formateo de precios, descuentos, envíos, impuestos
+- **searchUtils:** Búsqueda y filtrado de productos
+
+### **✅ Verificar que Todo Funciona**
+
+Para asegurarte de que tu implementación está correcta:
+
+1. **Ejecuta las pruebas:**
+   ```bash
+   npm test
+   ```
+   ✅ Deberías ver: `Tests: 50 passed (50)`
+
+2. **Construye el proyecto:**
+   ```bash
+   npm run build
+   ```
+   ✅ Debería compilar sin errores
+
+3. **Previsualiza la build:**
+   ```bash
+   npm run preview
+   ```
+   ✅ La aplicación debería funcionar perfectamente
+
+### **🐛 Si las Pruebas Fallan**
+
+Si alguna prueba falla, significa que hay un bug en tu implementación:
+
+- **Lee el mensaje de error** cuidadosamente
+- **Revisa el archivo** donde está fallando
+- **Compara tu código** con las expectativas del test
+- **Haz los ajustes necesarios** y vuelve a ejecutar
+
+### **🔧 Tecnologías de Testing Utilizadas**
+
+- **Vitest:** Framework de testing moderno y rápido
+- **React Testing Library:** Testing de componentes React
+- **@testing-library/jest-dom:** Matchers adicionales para DOM
+- **@testing-library/user-event:** Simulación de eventos de usuario
+
+---
+
+## �🤔 ¿Preguntas?
 
 **NO** puedes hacer preguntas durante el challenge - parte del test es manejar ambigüedad de forma autónoma. Sin embargo, si tienes problemas técnicos para ejecutar el proyecto, puedes escribir a `dev@swag.cl`.
 
