@@ -1,0 +1,65 @@
+/* Share Button Styles */
+.share-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  color: #64748b;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: inherit;
+}
+
+.share-button:hover {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+  color: #374151;
+}
+
+.share-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.share-button .material-icons {
+  font-size: 16px;
+}
+
+.share-text {
+  font-weight: 500;
+}
+
+/* Compact version */
+.share-button.compact {
+  padding: 6px;
+  min-width: 32px;
+}
+
+.share-button.compact .share-text {
+  display: none;
+}
+
+/* Primary variant */
+.share-button.primary {
+  background: #3b82f6;
+  border-color: #3b82f6;
+  color: white;
+}
+
+.share-button.primary:hover {
+  background: #2563eb;
+  border-color: #2563eb;
+}
+
+@media (max-width: 768px) {
+  .share-button {
+    padding: 6px;
+  }
+  
+  .share-text {
+    display: none;
+  }
+}

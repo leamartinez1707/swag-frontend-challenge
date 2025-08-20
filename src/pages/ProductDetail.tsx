@@ -2,11 +2,15 @@ import { useState, useEffect } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { products } from '../data/products'
 import { Product } from '../types/Product'
+import { useCart } from '../contexts/CartContext'
+import { useToast } from '../contexts/ToastProvider'
 import PricingCalculator from '../components/PricingCalculator'
 import './ProductDetail.css'
 
 const ProductDetail = () => {
   const { id } = useParams<{ id: string }>()
+  const { addItem } = useCart()
+  const { showToast } = useToast()
   const [product, setProduct] = useState<Product | null>(null)
   const [selectedColor, setSelectedColor] = useState<string>('')
   const [selectedSize, setSelectedSize] = useState<string>('')
@@ -46,6 +50,17 @@ const ProductDetail = () => {
 
   // Validate product status
   const canAddToCart = product.status === 'active' && product.stock > 0
+
+  // Handle add to cart
+  const handleAddToCart = () => {
+    if (!product || !canAddToCart) return
+    
+    addItem(product, quantity, selectedColor, selectedSize)
+    showToast(
+      `${product.name} agregado al carrito (${quantity} ${quantity === 1 ? 'unidad' : 'unidades'})`,
+      'success'
+    )
+  }
 
   return (
     <div className="product-detail-page">
@@ -185,7 +200,7 @@ const ProductDetail = () => {
                 <button 
                   className={`btn btn-primary cta1 ${!canAddToCart ? 'disabled' : ''}`}
                   disabled={!canAddToCart}
-                  onClick={() => alert('Función de agregar al carrito por implementar')}
+                  onClick={handleAddToCart}
                 >
                   <span className="material-icons">shopping_cart</span>
                   {canAddToCart ? 'Agregar al carrito' : 'No disponible'}

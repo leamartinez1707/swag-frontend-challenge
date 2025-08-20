@@ -1,5 +1,9 @@
 import { useState } from 'react'
 import { Product } from '../types/Product'
+import { useCart } from '../contexts/CartContext'
+import { useToast } from '../contexts/ToastProvider'
+import { formatPrice, calculateBestPrice, calculateDiscount } from '../utils'
+import QuoteSimulator from './QuoteSimulator'
 import './PricingCalculator.css'
 
 interface PricingCalculatorProps {
@@ -9,25 +13,16 @@ interface PricingCalculatorProps {
 const PricingCalculator = ({ product }: PricingCalculatorProps) => {
   const [quantity, setQuantity] = useState<number>(1)
   const [selectedBreak, setSelectedBreak] = useState<number>(0)
+  const { addItem } = useCart()
+  const { showToast } = useToast()
 
-  // Calculate best pricing for quantity
+  // Calculate best pricing for quantity - using utils
   const calculatePrice = (qty: number) => {
-    if (!product.priceBreaks || product.priceBreaks.length === 0) {
-      return product.basePrice * qty
-    }
-
-    // Find applicable price break
-    let applicableBreak = product.priceBreaks[0]
-    for (let i = 0; i < product.priceBreaks.length; i++) {
-      if (qty >= product.priceBreaks[i].minQty) {
-        applicableBreak = product.priceBreaks[i]
-      }
-    }
-
-    return applicableBreak.price * qty
+    const unitPrice = calculateBestPrice(product, qty)
+    return unitPrice * qty
   }
 
-  // Calculate discount amount
+  // Calculate discount amount - using utils
   const getDiscount = (qty: number) => {
     if (!product.priceBreaks || product.priceBreaks.length === 0) {
       return 0
@@ -36,14 +31,11 @@ const PricingCalculator = ({ product }: PricingCalculatorProps) => {
     const baseTotal = product.basePrice * qty
     const discountedTotal = calculatePrice(qty)
     
-    // Calculate savings percentage
-    return ((baseTotal - discountedTotal) / baseTotal) * 100
+    return calculateDiscount(baseTotal, discountedTotal)
   }
 
-  // Format price display
-  const formatPrice = (price: number) => {
-    return `$${price.toLocaleString()}` // Should be CLP formatting
-  }
+  // Format price display - using utils
+  // const formatPrice = ... - REMOVED, using from utils
 
   const currentPrice = calculatePrice(quantity)
   const discountPercent = getDiscount(quantity)
@@ -65,10 +57,15 @@ const PricingCalculator = ({ product }: PricingCalculatorProps) => {
             <input
               type="number"
               value={quantity}
-              onChange={(e) => setQuantity(Math.max(1, parseInt(e.target.value) || 1))}
+              onChange={(e) => {
+                const newQty = parseInt(e.target.value) || 1
+                const maxStock = product.stock
+                const validQty = Math.max(1, Math.min(newQty, maxStock))
+                setQuantity(validQty)
+              }}
               className="quantity-input p1"
               min="1"
-              max="10000"
+              max={product.stock}
             />
             <span className="quantity-unit l1">unidades</span>
           </div>
@@ -143,22 +140,13 @@ const PricingCalculator = ({ product }: PricingCalculatorProps) => {
 
         {/* Actions */}
         <div className="calculator-actions">
-          <button 
-            className="btn btn-secondary cta1"
-            onClick={() => {
-              // Handle quote request
-              alert(`Cotización solicitada para ${quantity} unidades de ${product.name}`)
-            }}
-          >
-            <span className="material-icons">email</span>
-            Solicitar cotización oficial
-          </button>
+          <QuoteSimulator product={product} quantity={quantity} />
           
           <button 
             className="btn btn-primary cta1"
             onClick={() => {
-              // Add to cart functionality
-              alert('Función de agregar al carrito por implementar')
+              addItem(product, quantity)
+              showToast(`${quantity} unidades de ${product.name} agregadas al carrito`, 'success')
             }}
           >
             <span className="material-icons">shopping_cart</span>

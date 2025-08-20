@@ -4,8 +4,8 @@ import { Product, Category, Supplier } from '../types/Product'
 export const categories: Category[] = [
   { id: 'all', name: 'Todos', icon: 'apps', count: 20 },
   { id: 'tech', name: 'Tecnología', icon: 'devices', count: 8 },
-  { id: 'textile', name: 'Textil', icon: 'checkroom', count: 6 },
-  { id: 'office', name: 'Oficina', icon: 'work', count: 4 },
+  { id: 'textile', name: 'Textil', icon: 'checkroom', count: 5 },
+  { id: 'office', name: 'Oficina', icon: 'work', count: 5 },
   { id: 'home', name: 'Hogar', icon: 'home', count: 2 }
 ]
 
@@ -78,9 +78,9 @@ export const products: Product[] = [
     sku: 'POL-POLO-CORP',
     category: 'textile',
     supplier: 'smart-gifts',
-    status: 'inactive',
+    status: 'active',
     basePrice: 6800,
-    stock: 0,
+    stock: 150,
     description: 'Polera polo de algodón 100% con bordado personalizable.',
     colors: ['Azul', 'Blanco', 'Negro', 'Gris'],
     sizes: ['S', 'M', 'L', 'XL', 'XXL'],

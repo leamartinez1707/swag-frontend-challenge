@@ -1,65 +1,25 @@
-import { useState } from 'react'
+import React from 'react'
 import ProductCard from '../components/ProductCard'
 import ProductFilters from '../components/ProductFilters'
+import LoadingSpinner from '../components/LoadingSpinner'
 import { products as allProducts } from '../data/products'
-import { Product } from '../types/Product'
+import { useProductFilters } from '../hooks'
 import './ProductList.css'
 
 const ProductList = () => {
-  const [filteredProducts, setFilteredProducts] = useState<Product[]>(allProducts)
-  const [selectedCategory, setSelectedCategory] = useState('all')
-  const [searchQuery, setSearchQuery] = useState('')
-  const [sortBy, setSortBy] = useState('name')
+  const {
+    filteredProducts,
+    filters,
+    setCategory,
+    setSearchQuery,
+    setSortBy,
+    setSupplier,
+    setPriceRange,
+    clearFilters,
+    isSearching
+  } = useProductFilters(allProducts)
 
-  // Filter and sort products based on criteria
-  const filterProducts = (category: string, search: string, sort: string) => {
-    let filtered = [...allProducts]
-
-    // Category filter
-    if (category !== 'all') {
-      filtered = filtered.filter(product => product.category === category)
-    }
-
-    // Search filter
-    if (search) {
-      filtered = filtered.filter(product => 
-        product.name.includes(search) ||
-        product.sku.includes(search)
-      )
-    }
-
-    // Sorting logic
-    switch (sort) {
-      case 'name':
-        filtered.sort((a, b) => a.name.localeCompare(b.name))
-        break
-      case 'price':
-        // Price sorting to implement
-        break
-      case 'stock':
-        filtered.sort((a, b) => b.stock - a.stock)
-        break
-      default:
-        break
-    }
-
-    setFilteredProducts(filtered)
-  }
-
-  const handleCategoryChange = (category: string) => {
-    setSelectedCategory(category)
-    filterProducts(category, searchQuery, sortBy)
-  }
-
-  const handleSearchChange = (search: string) => {
-    setSearchQuery(search)
-    filterProducts(selectedCategory, search, sortBy)
-  }
-
-  const handleSortChange = (sort: string) => {
-    setSortBy(sort)
-    filterProducts(selectedCategory, searchQuery, sort)
-  }
+  // All filter logic is now handled by the useProductFilters hook
 
   return (
     <div className="product-list-page">
@@ -87,28 +47,31 @@ const ProductList = () => {
 
         {/* Filters */}
         <ProductFilters
-          selectedCategory={selectedCategory}
-          searchQuery={searchQuery}
-          sortBy={sortBy}
-          onCategoryChange={handleCategoryChange}
-          onSearchChange={handleSearchChange}
-          onSortChange={handleSortChange}
+          selectedCategory={filters.category}
+          searchQuery={filters.searchQuery}
+          sortBy={filters.sortBy}
+          selectedSupplier={filters.supplier}
+          priceRange={filters.priceRange}
+          onCategoryChange={setCategory}
+          onSearchChange={setSearchQuery}
+          onSortChange={setSortBy}
+          onSupplierChange={setSupplier}
+          onPriceRangeChange={setPriceRange}
+          onClearFilters={clearFilters}
         />
 
         {/* Products Grid */}
         <div className="products-section">
-          {filteredProducts.length === 0 ? (
+          {isSearching ? (
+            <LoadingSpinner size="large" message="Buscando productos..." />
+          ) : filteredProducts.length === 0 ? (
             <div className="empty-state">
               <span className="material-icons">search_off</span>
               <h3 className="h2">No hay productos</h3>
               <p className="p1">No se encontraron productos que coincidan con tu búsqueda.</p>
               <button 
                 className="btn btn-primary cta1"
-                onClick={() => {
-                  setSearchQuery('')
-                  setSelectedCategory('all')
-                  filterProducts('all', '', sortBy)
-                }}
+                onClick={clearFilters}
               >
                 Ver todos los productos
               </button>

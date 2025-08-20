@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { Product } from '../types/Product'
+import { formatPrice } from '../utils'
 import './ProductCard.css'
 
 interface ProductCardProps {
@@ -15,16 +16,10 @@ const ProductCard = ({ product }: ProductCardProps) => {
       case 'inactive':
         return <span className="status-badge status-inactive l1">No disponible</span>
       case 'pending':
-        // Handle pending status
-        return <span className="status-badge status-active l1">Disponible</span>
+        return <span className="status-badge status-pending l1">Próximamente</span>
       default:
         return null
     }
-  }
-
-  // Format price for display
-  const formatPrice = (price: number) => {
-    return `$${price.toLocaleString()}` // Missing currency and proper formatting
   }
 
   // Check stock availability
@@ -37,7 +32,7 @@ const ProductCard = ({ product }: ProductCardProps) => {
     return <span className="stock-status in-stock l1">{stock} disponibles</span>
   }
 
-  // Calculate discount percentage
+  // Calculate discount price
   const getDiscountPrice = () => {
     if (product.priceBreaks && product.priceBreaks.length > 1) {
       const bestDiscount = product.priceBreaks[product.priceBreaks.length - 1]
@@ -48,12 +43,15 @@ const ProductCard = ({ product }: ProductCardProps) => {
 
   return (
     <div className="product-card">
-      <Link to={`/product/${product.id}`} className="product-link">
+      <Link 
+        to={`/product/${product.id}`} 
+        className="product-link"
+        aria-label={`Ver detalles de ${product.name}`}
+      >
         {/* Product Image */}
         <div className="product-image">
-          {/* Bug: no real image handling */}
-          <div className="image-placeholder">
-            <span className="material-icons">image</span>
+          <div className="image-placeholder" role="img" aria-label="Imagen del producto no disponible">
+            <span className="material-icons" aria-hidden="true">image</span>
           </div>
           
           {/* Status Badge */}
@@ -78,7 +76,7 @@ const ProductCard = ({ product }: ProductCardProps) => {
             {getStockStatus(product.stock)}
           </div>
 
-          {/* Features - Bug: displays all features without limit */}
+          {/* Features */}
           {product.features && (
             <div className="product-features">
               {product.features.map((feature, index) => (
@@ -123,8 +121,9 @@ const ProductCard = ({ product }: ProductCardProps) => {
               e.preventDefault()
               alert('Función de cotización por implementar')
             }}
+            aria-label={`Cotizar ${product.name}`}
           >
-            <span className="material-icons">calculate</span>
+            <span className="material-icons" aria-hidden="true">calculate</span>
             Cotizar
           </button>
         </div>
